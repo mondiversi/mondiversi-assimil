@@ -4,16 +4,26 @@
     <linearGradient id="violet" x1="0.22" y1="0" x2="0.74" y2="1">
       <stop stop-color="#9555ff"/><stop offset="1" stop-color="#5420b9"/>
     </linearGradient>
-    <linearGradient id="gold" x1="0.25" y1="0" x2="0.8" y2="1">
-      <stop stop-color="#ffe990"/><stop offset=".62" stop-color="#ffcf3d"/><stop offset="1" stop-color="#ffad23"/>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#eee6ff"/>
     </linearGradient>
   </defs>
-  <path fill="#411287" d="M13 4h15q12 0 12 12v13q0 12-12 12h-9L7 48q-2 1-2-1.6l1-8C3 36 1 32 1 28V16Q1 4 13 4Z"/>
-  <path fill="url(#violet)" d="M13 2h15q12 0 12 12v13q0 12-12 12h-9L6 46l1-10Q1 33 1 26V14Q1 2 13 2Z"/>
-  <path fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M11.5 31V19m0 5c2-7 13-9 13 0v7"/>
-  <path fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" d="M11.5 12c4-7 9 5 14-2"/>
-  <path fill="#43165d" d="M40 23h2v18H25v-3q0-15 15-15Z" opacity=".27"/>
-  <path fill="#a84f0e" d="M40 23h11q12 0 12 12v10q0 7-5 10l1 7q0 2-2 1l-11-6h-6q-12 0-12-12V35q0-12 12-12Z"/>
-  <path fill="url(#gold)" d="M40 21h11q12 0 12 12v10q0 7-5 10l1 8-13-6h-6q-12 0-12-12V33q0-12 12-12Z"/>
-  <path fill="#401664" transform="translate(0 -1)" d="M51 30q-5-5-11-1c-4 3-4 7 0 10-10 7-2 19 15 9-14 3-20-4-10-8l7-3 1-4-8 3c-7-2-3-7 6-6Z"/>
+  <rect x="5" y="4" width="44" height="57" rx="7" fill="#42207a"/>
+  <rect x="5" y="2" width="44" height="56" rx="7" fill="url(#violet)"/>
+  <path d="M13 3v54" stroke="#491781" stroke-width="2.5" opacity=".65"/>
+  <path d="M3 11h7M3 24h7M3 37h7M3 50h7" stroke="#341559" stroke-width="5.6" stroke-linecap="round"/>
+  <path d="M3 10h7M3 23h7M3 36h7M3 49h7" stroke="#e9ddff" stroke-width="2.7" stroke-linecap="round"/>
+  <path d="M18 45h14M18 51h11" stroke="#d4b8ff" stroke-width="2.7" stroke-linecap="round"/>
+  <path fill="url(#paper)" d="M22 7h15q5 0 5 6v15q0 6-6 6h-8l-9 6 1-6q-4-1-4-6V13q0-6 6-6Z"/>
+  <path fill="none" stroke="#5d22bd" stroke-width="3.9" stroke-linecap="round" d="M23 28v-8.3m0 3.8c2-5.8 11.6-6.7 11.6 0V28"/>
+  <path fill="none" stroke="#5d22bd" stroke-width="2.9" stroke-linecap="round" d="M23 14c4-5.2 8 4 12-1.6"/>
+  <g transform="translate(44.6 37.5) rotate(32)" stroke-linejoin="round">
+    <path d="M-7-22a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v36L0 26l-7-12Z" fill="#ffd034" stroke="#382054" stroke-width="2.4"/>
+    <path d="M-5.8-22Q-5.8-24-3.8-24H4Q5.8-24 5.8-22V-17H-5.8Z" fill="#ff737f"/>
+    <path d="M-5.8-17H5.8V-13H-5.8Z" fill="#fffbed"/>
+    <path d="M2-13h3.8v26H2Z" fill="#ff9f20"/>
+    <path d="M-5-13h2v26h-2Z" fill="#ffef82"/>
+    <path d="M-5.8 13.6 0 24l5.8-10.4-3.8-1.6-2 2-3-2Z" fill="#ffebbc"/>
+    <path d="M-3.3 19 0 25l3.3-6Z" fill="#331b4c"/>
+  </g>
 </svg>
