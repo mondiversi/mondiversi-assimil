@@ -1,6 +1,6 @@
 # Appunti per Assimil · Mondiversi
 
-[Italiano](https://mondiversi.github.io/mondiversi-assimil/it/index.html) · [English](https://mondiversi.github.io/mondiversi-assimil/en/index.html) · [Tutte le cartelle su mondiversi.me](https://www.mondiversi.me/files/index.php?p=Learn+Languages)
+[Italiano](https://assimil.mondiversi.me/it/index.html) · [English](https://assimil.mondiversi.me/en/index.html) · [Tutte le cartelle su mondiversi.me](https://www.mondiversi.me/files/index.php?p=Learn+Languages)
 
 Questi appunti personali riguardano **solo i corsi con lingua di partenza italiana**. Il sito è consultabile in italiano e inglese. I file sono organizzati per lingua di studio e restano nella directory [files/](https://www.mondiversi.me/files/) del sito Mondiversi.
 
