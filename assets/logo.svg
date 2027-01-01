@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
-  <path fill="#482390" d="M5 10a6 6 0 0 1 6-6h26a6 6 0 0 1 6 6v38a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6Z"/>
-  <rect x="5" y="6" width="36" height="45" rx="5" fill="#e2d5ff"/>
-  <rect x="5" y="2" width="37" height="46" rx="5" fill="#8441e8"/>
-  <path d="M12 2h3v46h-3z" fill="#6530bd"/>
-  <g fill="none" stroke-linecap="round">
-    <path d="M3 11h6M3 21h6M3 31h6M3 41h6" stroke="#432086" stroke-width="5.6"/>
-    <path d="M3 10h6M3 20h6M3 30h6M3 40h6" stroke="#e8dcff" stroke-width="2.6"/>
-    <path d="M20 12h15M20 19h11M20 26h6" stroke="#fff" stroke-width="3.3"/>
-  </g>
-  <g transform="rotate(36 39 33)">
-    <path d="M33 14q0-3 3-3h6q3 0 3 3v31l-6 11-6-11Z" fill="#ffd239" stroke="#45165c" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M34 18v-4q0-2 2-2h6q2 0 2 2v4Z" fill="#ff719a"/>
-    <path d="M34 18h10v4H34z" fill="#fff3ef"/>
-    <path d="M40 22h4v22h-4z" fill="#ffa62b"/>
-    <path d="m34 44 5 10 5-10Z" fill="#fff3cf"/>
-    <path d="m36.5 49.5 2.5 5 2.5-5Z" fill="#401753"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Mondiversi · Appunti per Assimil</title>
+  <defs>
+    <linearGradient id="violet" x1="0.22" y1="0" x2="0.74" y2="1">
+      <stop stop-color="#9555ff"/><stop offset="1" stop-color="#5420b9"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0.25" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#ffe990"/><stop offset=".62" stop-color="#ffcf3d"/><stop offset="1" stop-color="#ffad23"/>
+    </linearGradient>
+  </defs>
+  <path fill="#411287" d="M13 4h15q12 0 12 12v13q0 12-12 12h-9L7 48q-2 1-2-1.6l1-8C3 36 1 32 1 28V16Q1 4 13 4Z"/>
+  <path fill="url(#violet)" d="M13 2h15q12 0 12 12v13q0 12-12 12h-9L6 46l1-10Q1 33 1 26V14Q1 2 13 2Z"/>
+  <path fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" d="M11.5 31V19m0 5c2-7 13-9 13 0v7"/>
+  <path fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" d="M11.5 12c4-7 9 5 14-2"/>
+  <path fill="#43165d" d="M40 23h2v18H25v-3q0-15 15-15Z" opacity=".27"/>
+  <path fill="#a84f0e" d="M40 23h11q12 0 12 12v10q0 7-5 10l1 7q0 2-2 1l-11-6h-6q-12 0-12-12V35q0-12 12-12Z"/>
+  <path fill="url(#gold)" d="M40 21h11q12 0 12 12v10q0 7-5 10l1 8-13-6h-6q-12 0-12-12V33q0-12 12-12Z"/>
+  <path fill="#401664" transform="translate(0 -1)" d="M51 30q-5-5-11-1c-4 3-4 7 0 10-10 7-2 19 15 9-14 3-20-4-10-8l7-3 1-4-8 3c-7-2-3-7 6-6Z"/>
 </svg>
