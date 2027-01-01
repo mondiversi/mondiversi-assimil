@@ -1,14 +1,12 @@
 # Appunti per Assimil · Mondiversi
 
-[Italiano](https://assimil.mondiversi.me/it/index.html) · [English](https://assimil.mondiversi.me/en/index.html) · [Tutte le cartelle su mondiversi.me](https://www.mondiversi.me/files/index.php?p=Learn+Languages)
+[Italiano](https://assimil.mondiversi.me/it/index.html) · [Tutte le cartelle su mondiversi.me](https://www.mondiversi.me/files/index.php?p=Learn+Languages)
 
-Questi appunti personali riguardano **solo i corsi con lingua di partenza italiana**. Il sito è consultabile in italiano e inglese. I file sono organizzati per lingua di studio e restano nella directory [files/](https://www.mondiversi.me/files/) del sito Mondiversi.
-
-These independent study notes currently cover **courses from Italian only**. The English page is a guide to the same Italian-language material.
+Questi appunti personali riguardano **solo i corsi con lingua di partenza italiana**. La raccolta è disponibile solo in italiano. I file sono organizzati per lingua di studio e restano nella directory [files/](https://www.mondiversi.me/files/) del sito Mondiversi.
 
 Il PDF è pensato per la lettura. Il formato ODS permette di modificare i fogli di calcolo e aggiungere i propri esempi.
 
-## Italiano → Arabo · Arabic
+## Italiano → Arabo
 
 [Apri la cartella](https://www.mondiversi.me/files/index.php?p=Learn+Languages%2F%28ITA%29+Appunti+di+Arabo)
 
@@ -19,7 +17,7 @@ Il PDF è pensato per la lettura. Il formato ODS permette di modificare i fogli 
 | Pronomi, dimostrativi e coniugazioni | [PDF](https://www.mondiversi.me/files/Learn%20Languages/%28ITA%29%20Appunti%20di%20Arabo/Arabo%20-%20Pronomi%2C%20Dimostrativi%20e%20Coniugazioni.pdf) | [ODS](https://www.mondiversi.me/files/Learn%20Languages/%28ITA%29%20Appunti%20di%20Arabo/Arabo%20-%20Pronomi%2C%20Dimostrativi%20e%20Coniugazioni.ods) |
 | Lessico per contesto (da completare) | [PDF](https://www.mondiversi.me/files/Learn%20Languages/%28ITA%29%20Appunti%20di%20Arabo/Arabo%20-%20%28Da%20Completare%29%20Contesti.pdf) | [ODS](https://www.mondiversi.me/files/Learn%20Languages/%28ITA%29%20Appunti%20di%20Arabo/Arabo%20-%20%28Da%20Completare%29%20Contesti.ods) |
 
-## Italiano → Ebraico · Hebrew
+## Italiano → Ebraico
 
 [Apri la cartella](https://www.mondiversi.me/files/index.php?p=Learn+Languages%2F%28ITA%29+Appunti+di+Ebraico)
 
@@ -32,7 +30,7 @@ Il PDF è pensato per la lettura. Il formato ODS permette di modificare i fogli 
 
 Alfabeto ebraico · [Le lettere](https://www.youtube.com/watch?v=HTETkDBCX6g) · [Le vocalizzazioni](https://www.youtube.com/watch?v=l7TEEGVnGdY)
 
-## Italiano → Spagnolo · Spanish
+## Italiano → Spagnolo
 
 [Apri la cartella](https://www.mondiversi.me/files/index.php?p=Learn+Languages%2F%28ITA%29+Appunti+di+Spagnolo)
 
@@ -48,4 +46,4 @@ Alfabeto ebraico · [Le lettere](https://www.youtube.com/watch?v=HTETkDBCX6g) ·
 
 Appunti di Mondiversi, indipendenti dall’editore. I corsi e i materiali didattici originali sono disponibili sul [sito Assimil](https://www.assimil.it/).
 
-Il sito è statico. Per aggiornarlo, modificare le pagine e gli indici di ricerca in `it/` ed `en/`. I PDF e gli ODS possono essere aggiornati sul server mantenendo gli stessi nomi.
+Il sito è statico. Per aggiornarlo, modificare la pagina e l’indice di ricerca in `it/`. I vecchi collegamenti alla pagina inglese portano alla stessa raccolta italiana. I PDF e gli ODS possono essere aggiornati sul server mantenendo gli stessi nomi.
