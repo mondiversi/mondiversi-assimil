@@ -1,7 +1,7 @@
 /* Mondiversi · 14 calendar days, unaffected by reading history. */
 (() => {
   'use strict';
-  const config={"id":"assimil","projects":{"assimil":{"root":"https://assimil.mondiversi.me/","items":[],"language":"it","view":"notes","published":"2023-11-15","edition":"2027-01-01"}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]},"resources":{"selector":"#ebraico .face","urls":{"it":"https://www.youtube.com/playlist?list=PL50ZWz7r69iYM1JteccaQfWUR4-iXWLUU"},"labels":{"it":"Guarda i video sull’alfabeto ebraico"}}};
+  const config={"id":"assimil","projects":{"assimil":{"root":"https://assimil.mondiversi.me/","items":[],"language":"it","view":"notes","published":"2023-11-15","edition":"2027-01-01","revisions":{"index.html":"2026-04-04"}}},"labels":{"it":["Novità","Pubblicato","Ultimo aggiornamento"],"en":["What’s new","Published","Last updated"],"ar":["الجديد","تاريخ النشر","آخر تحديث"],"de":["Neuigkeiten","Veröffentlicht","Zuletzt aktualisiert"],"el":["Τι νέο υπάρχει","Δημοσίευση","Τελευταία ενημέρωση"],"es":["Novedades","Publicado","Última actualización"],"fa":["تازه‌ها","تاریخ انتشار","آخرین به‌روزرسانی"],"fr":["Nouveautés","Publié","Dernière mise à jour"],"he":["מה חדש","תאריך פרסום","עדכון אחרון"],"hi":["नया क्या है","प्रकाशन की तारीख","अंतिम अपडेट"],"id":["Terbaru","Diterbitkan","Terakhir diperbarui"],"ja":["新着情報","公開日","最終更新日"],"ko":["새 소식","게시일","최종 업데이트"],"nl":["Nieuw","Gepubliceerd","Laatst bijgewerkt"],"pl":["Nowości","Data publikacji","Ostatnia aktualizacja"],"pt":["Novidades","Publicado","Última atualização"],"ru":["Что нового","Опубликовано","Последнее обновление"],"sw":["Mapya","Imechapishwa","Sasisho la mwisho"],"tr":["Yenilikler","Yayımlanma tarihi","Son güncelleme"],"zh":["最新动态","发布","最后更新"]},"resources":{"selector":"#ebraico .face","urls":{"it":"https://www.youtube.com/playlist?list=PL50ZWz7r69iYM1JteccaQfWUR4-iXWLUU"},"labels":{"it":"Guarda i video sull’alfabeto ebraico"}}};
   const root=document.documentElement;
   const mode=config.id, site=mode==='web', spec=config.projects[mode];
   const find=(sel,from=document)=>from.querySelector(sel);
@@ -75,19 +75,27 @@
     mark.title=word;mark.setAttribute('role','img');mark.setAttribute('aria-label',word);
     node.append(mark);
   }
-  function dates(heading,publication,revision,l,bylineTime=null){
+  // Use the source date when known. A project edition is never a page revision.
+  function dates(heading,key,l,sourceDate,sourceRevision,bylineTime=null){
+    const publication=sourceDate||spec.publications?.[key]||spec.published;
+    const revision=[sourceRevision,spec.revisions?.[key]].filter(Boolean).sort().pop();
     if(!heading||!publication)return;
     const token=[publication,revision,l].join('/');
     const existing=bylineTime?null:heading.nextElementSibling;
     if(existing?.classList.contains('md-dates')){
       if(existing.dataset.key===token)return;
+      if(!existing.dataset.key){
+        // Keep pre-rendered dates and the page's typography when already current.
+        const times=existing.querySelectorAll('time[datetime]');
+        if(times[0]?.dateTime===publication&&times[1]?.dateTime===(revision>publication?revision:undefined))return;
+      }
       existing.remove();
     }
     const meta=el(bylineTime?'span':'div','md-dates');meta.dataset.key=token;
     for(const [i,d]of [[1,publication],[2,revision]]){
       if(!d||i===2&&d<=publication)continue;
       const item=el('span','md-date'),time=document.createElement('time');
-      time.dateTime=d;time.textContent=d;item.append(config.labels[l][i]+' ',time);meta.append(item);
+      time.dir='auto';time.dateTime=d;time.textContent=d;item.append(config.labels[l][i]+' ',time);meta.append(item);
     }
     if(bylineTime)bylineTime.replaceWith(meta);
     else heading.after(meta);
@@ -226,23 +234,34 @@
       const slug=active?.dataset.go.split('/')[1]||page.replace(/\.html$/,'');
       const info=Object.values(window.ORO?.pages||{}).find(p=>p.slug===slug);
       if(info&&heading?.closest('article')&&heading.textContent.trim()===info.title.trim()){
-        const revision=spec.revisions?.[slug+'.html']||info.revised||info.mod;
-        dates(heading,info.date||spec.published,revision,l);
+        const key=slug+'.html';
+        dates(heading,key,l,info.date,info.revised||info.mod);
         const legacy=find('.sourcedate',heading.closest('article'));
-        if(legacy&&info.date&&revision){
+        if(legacy&&info.date&&(info.revised||info.mod||spec.revisions?.[key])){
           if(info.context&&legacy.textContent!==info.context)legacy.textContent=info.context;
           if(!info.context)legacy.hidden=true;
         }
       }
     }else if(spec.view==='journal'){
       const time=find('.byline > time[datetime]');
-      if(time)dates(heading,time.dateTime,spec.revisions?.[page],l,time);
-    }else if(spec.published&&(spec.view==='chapters'||page==='index.html')){
+      if(time)dates(heading,page,l,time.dateTime,null,time);
+    }else if(spec.view==='chapters'){
       const ch=find('#nav [data-ch][aria-current=page]')?.dataset.ch;
-      const path=ch==null?page:'lesson-'+String(Number(ch)+1).padStart(2,'0')+'-';
-      const key=Object.keys(spec.revisions||{}).find(item=>ch==null?item===path:item.startsWith(path));
-      const revised=key?spec.revisions[key]:null;
-      dates(heading,spec.published,revised,l);
+      let key=page;
+      if(ch!=null&&Number(ch)>=-1){
+        const prefix='lesson-'+String(Number(ch)+1).padStart(2,'0')+'-';
+        // An unmodified chapter must not inherit the introduction's revision.
+        key=Object.keys({...spec.publications,...spec.revisions}).find(item=>item.startsWith(prefix))||prefix;
+      }
+      dates(heading,key,l);
+    }else if(heading){
+      const meta=heading.nextElementSibling;
+      if(meta?.matches('.md-dates:not([data-key])')){
+        const times=meta.querySelectorAll('time[datetime]');
+        dates(heading,page,l,times[0]?.dateTime,times[1]?.dateTime);
+      }else if(page==='index.html'||heading.closest('article.reader')||spec.publications?.[page]){
+        dates(heading,page,l);
+      }
     }
     localDates(l);
   }
